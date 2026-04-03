@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Selyne 🌙</title>
+  <style>
+    :root {
+      --bg1: #0b1020;
+      --bg2: #1a2340;
+      --card: rgba(255, 255, 255, 0.1);
+      --card-border: rgba(255, 255, 255, 0.18);
+      --text: #f8f4ff;
+      --muted: #d8cfff;
+      --accent: #c8b6ff;
+      --accent-2: #ffd6e7;
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.14) 0, rgba(255,255,255,0) 28%),
+        linear-gradient(180deg, var(--bg2) 0%, var(--bg1) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .stars,
+    .stars::before,
+    .stars::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(2px 2px at 140px 80px, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 220px 160px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(2px 2px at 320px 50px, rgba(255,255,255,0.75), transparent),
+        radial-gradient(1.5px 1.5px at 440px 140px, rgba(255,255,255,0.85), transparent),
+        radial-gradient(2px 2px at 540px 100px, rgba(255,255,255,0.75), transparent),
+        radial-gradient(1.5px 1.5px at 680px 40px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(2px 2px at 760px 190px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1.5px 1.5px at 880px 90px, rgba(255,255,255,0.75), transparent),
+        radial-gradient(2px 2px at 1020px 60px, rgba(255,255,255,0.85), transparent);
+      background-repeat: repeat;
+      background-size: 1100px 240px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+      animation: twinkle 8s linear infinite;
+    }
+
+    .stars::before {
+      opacity: 0.35;
+      animation-duration: 12s;
+      transform: scale(1.1);
+    }
+
+    .stars::after {
+      opacity: 0.2;
+      animation-duration: 16s;
+      transform: scale(1.2);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.7; }
+    }
+
+    .moon {
+      position: fixed;
+      top: 70px;
+      right: 8vw;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffef5 0%, #f6f0cf 48%, #d7d1b0 72%, #b9b290 100%);
+      box-shadow: 0 0 35px rgba(255, 248, 210, 0.35), 0 0 90px rgba(255, 248, 210, 0.15);
+      z-index: 1;
+      opacity: 0.95;
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      top: 24px;
+      left: 28px;
+      background: rgba(180, 170, 140, 0.18);
+      box-shadow:
+        28px 18px 0 4px rgba(180, 170, 140, 0.12),
+        12px 52px 0 1px rgba(180, 170, 140, 0.14),
+        54px 54px 0 3px rgba(180, 170, 140, 0.10);
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: min(960px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0 80px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 72px 20px 36px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 4.5rem);
+      margin: 0;
+      letter-spacing: 1px;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 18px auto 0;
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 8px 16px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: var(--accent-2);
+      font-size: 0.95rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 10px 0 32px;
+      padding: 0 12px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav a:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.14);
+    }
+
+    .letters {
+      display: grid;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .card:nth-child(2) { animation-delay: 0.08s; }
+    .card:nth-child(3) { animation-delay: 0.16s; }
+    .card:nth-child(4) { animation-delay: 0.24s; }
+    .card:nth-child(5) { animation-delay: 0.32s; }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card h2 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--accent-2);
+    }
+
+    .card .subtitle {
+      margin-top: -4px;
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: 0.98rem;
+      font-style: italic;
+    }
+
+    .letter {
+      white-space: pre-line;
+      line-height: 1.95;
+      font-size: 1.08rem;
+      color: #fbf8ff;
+    }
+
+    .final-question {
+      margin-top: 24px;
+      text-align: center;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 214, 231, 0.12);
+      border: 1px solid rgba(255, 214, 231, 0.22);
+      font-size: 1.2rem;
+    }
+
+    .choice-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .choice-buttons button {
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .choice-buttons button:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.14);
+    }
+
+    .response-message {
+      margin-top: 18px;
+      text-align: center;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 214, 231, 0.10);
+      border: 1px solid rgba(255, 214, 231, 0.20);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      display: none;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 32px 18px 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .heart {
+      display: inline-block;
+      animation: pulse 1.8s infinite;
+      transform-origin: center;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    @media (max-width: 700px) {
+      .moon {
+        width: 84px;
+        height: 84px;
+        top: 28px;
+        right: 18px;
+      }
+
+      .hero {
+        padding-top: 88px;
+      }
+
+      .card {
+        padding: 22px;
+        border-radius: 22px;
+      }
+
+      .letter {
+        font-size: 1rem;
+        line-height: 1.85;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="moon" aria-hidden="true"></div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">Para Selyne 🌙</div>
+      <h1>Bajo la misma luna</h1>
+      <p>
+        Hice este pequeño rincón para ti, para guardar en palabras todo eso bonito que siento.
+        Cada carta tiene un pedacito de mí, de lo mucho que amo escucharte, de lo feliz que me hace coincidir contigo,
+        y de lo especial que eres en mi vida.
+      </p>
+    </section>
+
+    <nav class="nav">
+      <a href="#carta1">Carta 1</a>
+      <a href="#carta2">Carta 2</a>
+      <a href="#carta3">Carta 3</a>
+      <a href="#carta4">Carta 4</a>
+      <a href="#carta5">Carta 5</a>
+    </nav>
+
+    <section class="letters">
+      <article class="card" id="carta1">
+        <h2>Carta 1</h2>
+        <div class="subtitle">El inicio de algo bonito</div>
+        <div class="letter">Mi hermosa Selyne,
+
+A veces me pongo a pensar en cómo empezaste a ser tan importante para mí… y no encuentro un momento exacto, porque simplemente fue pasando con el paso de los días desde que Moka nos presentó.
+
+Me encanta escucharte. De verdad, podría quedarme horas así, escuchando cada cosa que me cuentas: tu día, lo que te gusta, los pequeños detalles que viviste… incluso cuando hablas de los personajes de Genshin con esa emoción tan tuya que me hace sonreír sin darme cuenta.
+
+Hay algo en tu forma de ser que me atrapa… tu sensibilidad, tu manera de sentir todo tan bonito, tu ternura. Es algo que no se ve todos los días, y me encanta que seas así, porque eres tan única, eres todo lo que necesito.</div>
+      </article>
+
+      <article class="card" id="carta2">
+        <h2>Carta 2</h2>
+        <div class="subtitle">Lo mucho que amo estar contigo</div>
+        <div class="letter">Selyne,
+
+Contigo todo se siente más bonito.
+
+No sé cómo explicarlo bien, pero es como si cada momento contigo tuviera algo distinto… algo más cálido. Me encanta pasar tiempo contigo, hablar contigo, así sea incluso de lo más insignificante de tu día.
+
+Adoro cuando me cuentas de tu día, cuando compartes tus pensamientos o simplemente cuando hablas de lo que te gusta. Me encanta cómo puedes hacer que cualquier tema se sienta interesante solo por la forma en la que lo dices; la forma en la que hablas es tan encantadora que me derrito de amor por ti.
+
+Y tu risa… tu forma de hacerme reír, incluso cuando me dices “sapa” JAJA. No tienes idea de lo feliz que me hace eso.
+
+Hay algo en ti que me hace sentir en calma… y, al mismo tiempo, sentir mucho.</div>
+      </article>
+
+      <article class="card" id="carta3">
+        <h2>Carta 3</h2>
+        <div class="subtitle">La luna y todo lo que me recuerdas</div>
+        <div class="letter">Selyne,
+
+Últimamente he estado pensando mucho en la luna… y en ti.
+
+La luna cambia, tiene fases; a veces es más brillante, a veces más tenue… pero siempre está ahí, siendo hermosa de una forma única. Y no sé por qué, pero me recuerdas a eso.
+
+Amo la luna y te he hablado de ella en tantas ocasiones que ahora solo puedo pensar que tú tienes un brillo tan hermoso como el de la luna cuando ilumina las noches, y tú… tú iluminas mis noches con tu propio brillo.
+
+Amo que me orbites, amo asociarte con cada cosa.
+
+También me recuerdas a tu forma de sentir, de mostrarte, de ser tan tú. Siento que cuando hablo contigo, todo se vuelve más ligero, como si pudiera ser yo misma sin miedo. Y eso… eso es algo muy especial.
+
+Me encanta cómo ves el mundo cuando me hablas de esas ocasiones donde no todo es horrible, cómo te emocionas por lo que te gusta… eres de esas personas que iluminan sin darse cuenta.</div>
+      </article>
+
+      <article class="card" id="carta4">
+        <h2>Carta 4</h2>
+        <div class="subtitle">Todo lo que me enamoró de ti</div>
+        <div class="letter">Selyne,
+
+Sinceramente, siento que poder plasmar todo lo que siento por ti no es fácil, porque son tantas cosas que no puedo escribirlas en una sola carta. Son emociones tan complejas, pero tan hermosas, que no sabría cómo plasmarlas yo misma con mis palabras.
+
+Y en este momento solo pienso en todo lo que quiero ser contigo, en nosotras y en lo que aún no somos, pero que quiero que seamos… ¿ya tienes una idea de a dónde voy con esto?
+
+Lo que siento por ti es algo bonito, algo que creció poco a poco sin hacer ruido, pero que ahora está muy presente en mí: en cada mañana donde despierto y estás a mi lado, en cada abrazo, cada beso, cada caricia, cada palabra de afecto e incluso en esas donde no hay tanto afecto JAJAJA.
+
+Me enamoró tu ternura, tu amabilidad, tu sensibilidad… pero también esos pequeños momentos que solo tú sabes crear. Las risas, las bromas, esa forma de molestarme tan única de ti que siempre termina sacándome una sonrisa; todos esos detalles son tan hermosos cuando vienen de ti.
+
+No logro sacarte de mi cabeza jamás. Siempre te pienso, siempre quiero llenarte de besos y morderte, comerte de todo.
+
+Me enamoré de escucharte, de coincidir contigo, de sentirme cerca de ti incluso en cosas simples.
+
+Y, si soy honesta… me encantas. Mucho.</div>
+      </article>
+
+      <article class="card" id="carta5">
+        <h2>Carta 5</h2>
+        <div class="subtitle">La carta donde mi corazón ya no quiere callarse</div>
+        <div class="letter">Selyne,
+
+He pensado mucho en todo esto… en lo que siento, en lo que eres para mí, en todo lo que hemos compartido hasta ahora y en todo lo que quiero compartir contigo.
+
+Y la verdad es que ya no quiero quedarme con esto guardado.
+
+Porque tú te volviste alguien muy importante para mí. Me haces feliz, me haces sentir tranquila, me haces reír, me haces querer seguir conociéndote más y más y maaaaaaaas.
+
+Me encanta escucharte, estar contigo, compartir momentos contigo. Me encanta todo lo que eres. Quiero descubrir por completo quién eres, lo que quieres, lo que necesitas, lo que te asusta, lo que te da ansiedad; quiero conocer absolutamente todo lo que te vuelve tú.
+
+Quiero abrazarte en esos momentos donde posiblemente todo el mundo parece insoportable, donde todo es caos; incluso en esos momentos quiero estar ahí junto a ti.
+
+Y si la luna pudiera vernos, estoy segura de que sabría que esto que siento por ti es real… y que quiero hacerlo aún más especial.
+
+Por eso hoy quiero preguntarte algo con todo mi corazón…
+
+¿Me darías el honor de ser tu novia?
+¿Me permitirías ser la mujer que te ame con cada gota de su alma?
+¿Puedo ser yo a quien le des ese título tan hermoso de ser tu mujer?</div>
+
+        <div class="final-question">Selyne, ¿quieres ser mi novia? 🌙<span class="heart">💙</span></div>
+
+        <div class="choice-buttons">
+          <button onclick="mostrarRespuesta('si')">Sí 💙</button>
+          <button onclick="mostrarRespuesta('no')">No 🤍</button>
+        </div>
+
+        <div class="response-message" id="respuesta"></div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      Hecho con mucho amor, bajo la misma luna.
+    </footer>
+  </main>
+
+  <script>
+    function mostrarRespuesta(opcion) {
+      const respuesta = document.getElementById("respuesta");
+
+      if (opcion === "si") {
+        respuesta.style.display = "block";
+        respuesta.innerHTML = "Gracias por dejarme ser tu mayor admiradora de la luna, porque la luna más hermosa para mí eres tú. 🌙💙";
+      } else {
+        respuesta.style.display = "block";
+        respuesta.innerHTML = "Hasta crees, anda a darle que sí, deja las bromas. 🤍";
+      }
+    }
+  </script>
+</body>
+</html>
